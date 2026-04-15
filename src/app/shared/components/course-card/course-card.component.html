@@ -1,0 +1,40 @@
+@let c = course();
+<a class="card" [routerLink]="['/cours', c._id]">
+  <div class="img">
+    @if (c.imageUrl) {
+      <img [src]="c.imageUrl" [alt]="c.name" />
+    }
+    <span class="badge">{{ c.name }}</span>
+  </div>
+
+  <div class="body">
+    <h3 class="title">{{ c.name }}</h3>
+    @if (c.instructor) {
+      <p class="teacher">Avec <span>{{ c.instructor.firstname }}</span></p>
+    }
+    <p class="desc">{{ c.description }}</p>
+
+    <div class="meta">
+      <div class="meta-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        {{ c.dayOfWeek }} {{ c.startTime }}
+      </div>
+      <div class="meta-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        {{ c.durationInMinutes }} min par séance
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="cta">Voir les formules →</span>
+  </div>
+</a>

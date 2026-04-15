@@ -1,0 +1,69 @@
+<main>
+  <section class="hero">
+    <span class="eyebrow">Nos cours</span>
+    <h1>Choisis ton style</h1>
+    <p>Des cours pour tous les niveaux, animés par des professeurs passionnés dans une ambiance 100% chrétienne et bienveillante.</p>
+  </section>
+
+  <section class="grid-section">
+    <div class="grid">
+      @for (course of courses(); track course._id) {
+        <app-course-card [course]="course"></app-course-card>
+      } @empty {
+        <p class="empty">Aucun cours disponible pour le moment.</p>
+      }
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="how-inner">
+      <div class="how-header">
+        <span class="eyebrow">Comment s'inscrire</span>
+        <h2>En 3 étapes simples</h2>
+        <p>L'inscription se fait entièrement en ligne via HelloAsso, notre plateforme de paiement sécurisée.</p>
+      </div>
+      <div class="steps">
+        @for (step of steps; track step.title; let i = $index) {
+          <div class="step">
+            <div class="step-num">{{ i + 1 }}</div>
+            <div class="step-title">{{ step.title }}</div>
+            <p class="step-text">{{ step.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions fréquentes</h2>
+      </div>
+      <app-faq [items]="faq"></app-faq>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta-inner">
+      <span class="eyebrow">Prêt(e) à commencer ?</span>
+      <h2>Rejoins la famille Agape</h2>
+      <p>Inscris-toi dès maintenant et commence ton aventure danse dans une communauté bienveillante et passionnée.</p>
+      <div class="cta-btns">
+        <app-button
+          variant="primary"
+          size="md"
+          href="https://www.helloasso.com/associations/agape-company"
+          target="_blank"
+          label="Réserver mon cours">
+        </app-button>
+        <app-button
+          variant="neutral"
+          size="md"
+          href="/#contact"
+          label="Nous contacter">
+        </app-button>
+      </div>
+    </div>
+  </section>
+</main>

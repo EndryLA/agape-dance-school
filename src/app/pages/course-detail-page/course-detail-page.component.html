@@ -1,0 +1,31 @@
+<main>
+  <section class="hero">
+    <a routerLink="/cours" class="back">← Retour aux cours</a>
+    @if (course(); as c) {
+      <span class="eyebrow">{{ c.name }}</span>
+      <h1>Choisis ta formule</h1>
+      <p>{{ c.description }}</p>
+      <div class="meta">
+        <span>{{ c.dayOfWeek }} {{ c.startTime }}</span>
+        <span>·</span>
+        <span>{{ c.durationInMinutes }} min par séance</span>
+        @if (c.instructor) {
+          <span>·</span>
+          <span>Avec {{ c.instructor.firstname }}</span>
+        }
+      </div>
+    } @else {
+      <h1>Chargement…</h1>
+    }
+  </section>
+
+  <section class="grid-section">
+    <div class="grid">
+      @for (product of products(); track product._id) {
+        <app-product-card [product]="product"></app-product-card>
+      } @empty {
+        <p class="empty">Aucune formule disponible pour ce cours.</p>
+      }
+    </div>
+  </section>
+</main>

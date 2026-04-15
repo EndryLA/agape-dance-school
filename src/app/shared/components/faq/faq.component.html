@@ -1,0 +1,14 @@
+@for (item of items(); track item.question; let i = $index) {
+  <div class="item" [class.open]="openIndex() === i">
+    <button type="button" class="q" (click)="toggle(i)" [attr.aria-expanded]="openIndex() === i">
+      {{ item.question }}
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" stroke="#000" stroke-width="2">
+          <line x1="6" y1="2" x2="6" y2="10"/>
+          <line x1="2" y1="6" x2="10" y2="6"/>
+        </svg>
+      </span>
+    </button>
+    <div class="a">{{ item.answer }}</div>
+  </div>
+}
